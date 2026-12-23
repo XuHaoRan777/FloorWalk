@@ -1,0 +1,404 @@
+/* 首片新增组件皮肤（FW-054 T03）：队列分段 / 筛选胶囊 / 照片放大浮层 / 判定反馈横幅 / 行内展开。
+   颜色只消费 --fw-web-*，尺寸消费 --fw-density-* 与 --fw-web-space/radius/text，不写颜色字面量。
+   .is-hover / .is-focus / .is-current 是对照页强制态，与真实伪类写在同一条声明里。
+   本文件须在 web-components.css 之后引入：原始尺寸切换态要覆盖 Button 的 ghost 皮肤。 */
+
+/* ── 队列分段 Segmented（D-13：group + button + aria-pressed） ── */
+.fw-segmented {
+  display: inline-flex;
+  min-height: var(--fw-density-control-height);
+  align-items: stretch;
+  padding: calc(var(--fw-web-space-unit) / 2);
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-hover);
+}
+
+.fw-segmented__item {
+  display: inline-flex;
+  min-height: var(--fw-density-control-height-sm);
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--fw-web-space-1);
+  padding: 0 var(--fw-web-space-3);
+  border: 0;
+  border-radius: var(--fw-web-radius-tag);
+  background: transparent;
+  color: var(--fw-web-muted);
+  font: inherit;
+  font-size: var(--fw-text-sm);
+  line-height: var(--fw-web-leading-tight);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fw-motion-fast) var(--fw-ease-standard),
+    color var(--fw-motion-fast) var(--fw-ease-standard);
+}
+
+/* 轨道本身就是中性底，段内悬停沿用 secondary 按钮的同款递进：hover → hover-strong */
+.fw-segmented__item:hover:not(:disabled),
+.fw-segmented__item.is-hover {
+  background: var(--fw-web-hover-strong);
+  color: var(--fw-web-ink);
+}
+
+.fw-segmented__item[aria-pressed='true'],
+.fw-segmented__item.is-current {
+  background: var(--fw-web-selected);
+  color: var(--fw-web-selected-text);
+  font-weight: 500;
+}
+
+.fw-segmented__item[aria-pressed='true']:hover:not(:disabled),
+.fw-segmented__item[aria-pressed='true'].is-hover,
+.fw-segmented__item.is-current:hover:not(:disabled),
+.fw-segmented__item.is-current.is-hover {
+  background: var(--fw-web-selected-hover);
+  color: var(--fw-web-selected-text);
+}
+
+.fw-segmented__item:focus-visible,
+.fw-segmented__item.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+.fw-segmented__item:disabled,
+.fw-segmented__item.is-disabled {
+  background: var(--fw-web-disabled-background);
+  color: var(--fw-web-disabled-text);
+  cursor: not-allowed;
+}
+
+.fw-segmented__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fw-segmented__count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 筛选胶囊 FilterCapsule（D-18：只有关闭按钮可点） ── */
+.fw-filter-capsule {
+  display: inline-flex;
+  min-height: var(--fw-density-control-height-sm);
+  align-items: center;
+  gap: var(--fw-web-space-1);
+  padding: 0 var(--fw-web-space-1) 0 var(--fw-web-space-2);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-tag);
+  background: var(--fw-web-surface);
+  color: var(--fw-web-ink);
+  font-size: var(--fw-text-sm);
+  line-height: var(--fw-web-leading-tight);
+}
+
+.fw-filter-capsule__text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.fw-filter-capsule__label {
+  color: var(--fw-web-muted);
+}
+
+.fw-filter-capsule__value {
+  color: var(--fw-web-ink);
+}
+
+.fw-filter-capsule__clear {
+  display: inline-flex;
+  width: calc(var(--fw-density-control-height-sm) - var(--fw-web-space-1));
+  height: calc(var(--fw-density-control-height-sm) - var(--fw-web-space-1));
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fw-web-radius-tag);
+  background: transparent;
+  color: var(--fw-web-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--fw-motion-fast) var(--fw-ease-standard),
+    color var(--fw-motion-fast) var(--fw-ease-standard);
+}
+
+.fw-filter-capsule__clear:hover:not(:disabled),
+.fw-filter-capsule__clear.is-hover {
+  background: var(--fw-web-hover);
+  color: var(--fw-web-ink);
+}
+
+.fw-filter-capsule__clear:focus-visible,
+.fw-filter-capsule__clear.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+.fw-filter-capsule__clear:disabled,
+.fw-filter-capsule__clear.is-disabled {
+  background: var(--fw-web-disabled-background);
+  color: var(--fw-web-disabled-text);
+  cursor: not-allowed;
+}
+
+.fw-filter-capsule__clear svg {
+  width: var(--fw-web-icon-sm);
+  height: var(--fw-web-icon-sm);
+}
+
+/* ── 照片放大浮层 Lightbox（D-21） ── */
+.fw-lightbox__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--fw-web-overlay);
+}
+
+.fw-lightbox {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  overflow: hidden;
+  width: min(72rem, calc(100vw - var(--fw-web-space-8)));
+  height: min(48rem, calc(100dvh - var(--fw-web-space-8)));
+  flex-direction: column;
+  gap: var(--fw-web-space-3);
+  padding: var(--fw-web-space-4);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-card);
+  background: var(--fw-web-surface);
+  color: var(--fw-web-ink);
+  font-family: var(--fw-web-font-body);
+  font-size: var(--fw-text-sm);
+  line-height: var(--fw-web-leading-body);
+  box-shadow: var(--fw-web-shadow-card);
+  transform: translate(-50%, -50%);
+}
+
+.fw-lightbox__meta {
+  display: flex;
+  margin: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--fw-web-space-3);
+  color: var(--fw-web-muted);
+}
+
+.fw-lightbox__uploader {
+  color: var(--fw-web-ink);
+}
+
+.fw-lightbox__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.fw-lightbox__stage {
+  display: grid;
+  min-height: 0;
+  flex: 1 1 auto;
+  place-items: center;
+  overflow: auto;
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-canvas);
+}
+
+.fw-lightbox__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.fw-lightbox[data-natural='true'] .fw-lightbox__stage {
+  place-items: start;
+}
+
+.fw-lightbox[data-natural='true'] .fw-lightbox__image {
+  max-width: none;
+  max-height: none;
+}
+
+.fw-lightbox__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fw-web-space-2);
+}
+
+.fw-lightbox__natural {
+  margin-inline-start: auto;
+}
+
+/* 原始尺寸是切换按钮：已按下按「当前/已选」口径，特异性要压过 Button 的 ghost 皮肤 */
+[data-slot='button'].fw-lightbox__natural[aria-pressed='true']:not(:disabled),
+[data-slot='button'].fw-lightbox__natural.is-current:not(:disabled) {
+  background: var(--fw-web-selected);
+  color: var(--fw-web-selected-text);
+}
+
+[data-slot='button'].fw-lightbox__natural[aria-pressed='true']:hover:not(:disabled),
+[data-slot='button'].fw-lightbox__natural[aria-pressed='true'].is-hover,
+[data-slot='button'].fw-lightbox__natural.is-current:hover:not(:disabled),
+[data-slot='button'].fw-lightbox__natural.is-current.is-hover {
+  background: var(--fw-web-selected-hover);
+  color: var(--fw-web-selected-text);
+}
+
+/* ── 判定反馈横幅 FeedbackBanner ── */
+.fw-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fw-web-space-2);
+  padding: var(--fw-web-space-3);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-hover);
+  color: var(--fw-web-ink);
+  font-size: var(--fw-text-sm);
+  line-height: var(--fw-web-leading-body);
+}
+
+.fw-feedback[data-tone='success'] {
+  border-color: var(--fw-web-success-tint);
+  background: var(--fw-web-success-tint);
+  color: var(--fw-web-success-text);
+}
+
+.fw-feedback[data-tone='warning'] {
+  border-color: var(--fw-web-warning-tint);
+  background: var(--fw-web-warning-tint);
+  color: var(--fw-web-warning-text);
+}
+
+.fw-feedback[data-tone='danger'] {
+  border-color: var(--fw-web-danger-tint);
+  background: var(--fw-web-danger-tint);
+  color: var(--fw-web-danger-text);
+}
+
+.fw-feedback[data-tone='info'] {
+  border-color: var(--fw-web-primary-tint);
+  background: var(--fw-web-primary-tint);
+  color: var(--fw-web-primary-text);
+}
+
+.fw-feedback__icon {
+  width: var(--fw-density-icon);
+  height: var(--fw-density-icon);
+  flex: 0 0 auto;
+  margin-block-start: calc(
+    (var(--fw-text-sm) * var(--fw-web-leading-body) - var(--fw-density-icon)) / 2
+  );
+}
+
+.fw-feedback__body {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: var(--fw-web-space-1);
+}
+
+.fw-feedback__title {
+  margin: 0;
+  font-weight: 500;
+}
+
+.fw-feedback__desc {
+  margin: 0;
+}
+
+.fw-feedback__action {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  gap: var(--fw-web-space-2);
+}
+
+.fw-feedback__dismiss {
+  display: inline-flex;
+  width: var(--fw-density-control-height-sm);
+  height: var(--fw-density-control-height-sm);
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--fw-web-radius-tag);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--fw-motion-fast) var(--fw-ease-standard);
+}
+
+.fw-feedback__dismiss:hover:not(:disabled),
+.fw-feedback__dismiss.is-hover {
+  background: var(--fw-web-hover);
+  color: var(--fw-web-ink);
+}
+
+.fw-feedback__dismiss:focus-visible,
+.fw-feedback__dismiss.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+.fw-feedback__dismiss:disabled,
+.fw-feedback__dismiss.is-disabled {
+  background: var(--fw-web-disabled-background);
+  color: var(--fw-web-disabled-text);
+  cursor: not-allowed;
+}
+
+.fw-feedback__dismiss svg {
+  width: var(--fw-web-icon-sm);
+  height: var(--fw-web-icon-sm);
+}
+
+/* ── 行内展开 InlineExpand（C40）：高度 + 透明度安静过渡，不位移 ── */
+.fw-inline-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--fw-motion-normal) var(--fw-ease-standard),
+    opacity var(--fw-motion-normal) var(--fw-ease-standard);
+}
+
+.fw-inline-expand[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fw-inline-expand__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.fw-inline-expand__body {
+  display: grid;
+  gap: var(--fw-web-space-2);
+  margin-block-start: var(--fw-web-space-2);
+  padding: var(--fw-web-space-3);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-segmented__item,
+  .fw-filter-capsule__clear,
+  .fw-feedback__dismiss,
+  .fw-inline-expand {
+    transition: none;
+  }
+}

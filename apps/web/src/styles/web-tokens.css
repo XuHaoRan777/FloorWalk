@@ -1,0 +1,120 @@
+/* Web 语义变量层与桌面密度层（FW-054 AC-01 / AC-02）。
+   颜色一律别名 packages/tokens/tokens.css 的 --fw-mobile-*，本文件不写颜色字面量；
+   派生色用基于这些别名的 color-mix()，品牌资产经 --fw-primary / --fw-accent 别名保留。
+   --fw-web-* 是锁定后的新取值（桌面密度按 antd default 口径另建，不照搬 Mobile 间距）。
+   --fw-density-* 是共享组件消费的密度口径：默认沿用旧 Web 取值，
+   只有 .fw-web-next 作用域切到桌面密度，其余页面密度与字体不动。 */
+
+@layer theme {
+  :root {
+    /* 表面与文字 */
+    --fw-web-canvas: var(--fw-mobile-background);
+    --fw-web-surface: var(--fw-mobile-surface);
+    --fw-web-ink: var(--fw-mobile-foreground);
+    --fw-web-muted: var(--fw-mobile-muted-foreground);
+    --fw-web-line: var(--fw-mobile-border);
+    --fw-web-line-strong: var(--fw-mobile-input);
+    --fw-web-overlay: color-mix(in srgb, var(--fw-mobile-overlay) 46%, transparent);
+
+    /* 主色与选中 */
+    --fw-web-primary: var(--fw-mobile-primary);
+    --fw-web-primary-strong: var(--fw-mobile-primary-pressed);
+    --fw-web-primary-active: color-mix(in srgb, var(--fw-mobile-primary-pressed) 88%, var(--fw-mobile-foreground));
+    --fw-web-primary-soft: var(--fw-mobile-primary-soft);
+    --fw-web-primary-text: var(--fw-mobile-primary-text);
+    --fw-web-primary-tint: var(--fw-mobile-primary-tint);
+    --fw-web-selected: var(--fw-mobile-primary-soft);
+    --fw-web-selected-text: var(--fw-mobile-primary-text);
+    --fw-web-selected-hover: color-mix(in srgb, var(--fw-mobile-primary-soft) 92%, var(--fw-mobile-primary));
+
+    /* 中性悬停底：Figma color/group，与 --fw-mobile-disabled-background 同值 */
+    --fw-web-hover: var(--fw-mobile-disabled-background);
+    --fw-web-hover-strong: color-mix(in srgb, var(--fw-mobile-disabled-background) 94%, var(--fw-mobile-foreground));
+
+    /* 语义状态 */
+    --fw-web-success: var(--fw-mobile-success);
+    --fw-web-success-text: var(--fw-mobile-success-text);
+    --fw-web-success-tint: var(--fw-mobile-success-tint);
+    --fw-web-warning: var(--fw-mobile-warning);
+    --fw-web-warning-text: var(--fw-mobile-warning-text);
+    --fw-web-warning-tint: var(--fw-mobile-warning-tint);
+    --fw-web-danger: var(--fw-mobile-danger);
+    --fw-web-danger-text: var(--fw-mobile-danger-text);
+    --fw-web-danger-tint: var(--fw-mobile-danger-tint);
+    --fw-web-danger-strong: color-mix(in srgb, var(--fw-mobile-danger) 88%, var(--fw-mobile-foreground));
+    --fw-web-change: var(--fw-mobile-change);
+    --fw-web-change-text: var(--fw-mobile-change-text);
+    --fw-web-change-tint: var(--fw-mobile-change-tint);
+
+    /* 禁用 */
+    --fw-web-disabled-background: var(--fw-mobile-disabled-background);
+    --fw-web-disabled-text: var(--fw-mobile-disabled-foreground);
+    --fw-web-disabled-line: var(--fw-mobile-disabled);
+
+    /* 焦点与阴影 */
+    --fw-web-focus: var(--fw-mobile-primary);
+    --fw-web-focus-glow: var(--fw-mobile-shadow-focus);
+    --fw-web-shadow-card: var(--fw-mobile-shadow-card);
+
+    /* 品牌资产：共享定义不改，只在本层别名 */
+    --fw-web-brand-stroke: var(--fw-primary);
+    --fw-web-brand-dot: var(--fw-accent);
+
+    /* 字体 */
+    --fw-web-font-body: 'IBM Plex Sans', 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+    --fw-web-font-heading: var(--fw-mobile-font-display);
+
+    /* 桌面字号：11 / 12 / 14 / 16 / 20 / 24 / 30，与 Mobile 同集合 */
+    --fw-web-text-xs: var(--fw-mobile-text-xs);
+    --fw-web-text-sm: var(--fw-mobile-text-sm);
+    --fw-web-text-base: var(--fw-mobile-text-base);
+    --fw-web-text-lg: var(--fw-mobile-text-lg);
+    --fw-web-text-xl: var(--fw-mobile-text-xl);
+    --fw-web-text-2xl: var(--fw-mobile-text-2xl);
+    --fw-web-text-display: var(--fw-mobile-text-display);
+
+    /* 桌面行高 */
+    --fw-web-leading-body: 1.5714;
+    --fw-web-leading-heading: 1.4;
+    --fw-web-leading-tight: 1.25;
+
+    /* 桌面间距：4 / 8 / 12 / 16 / 20 / 24 / 32 / 40，另有 6px 档 */
+    --fw-web-space-unit: 0.25rem;
+    --fw-web-space-1: var(--fw-web-space-unit);
+    --fw-web-space-2: calc(var(--fw-web-space-unit) * 2);
+    --fw-web-space-3: calc(var(--fw-web-space-unit) * 3);
+    --fw-web-space-4: calc(var(--fw-web-space-unit) * 4);
+    --fw-web-space-5: calc(var(--fw-web-space-unit) * 5);
+    --fw-web-space-6: calc(var(--fw-web-space-unit) * 6);
+    --fw-web-space-8: calc(var(--fw-web-space-unit) * 8);
+    --fw-web-space-10: calc(var(--fw-web-space-unit) * 10);
+    --fw-web-space-6px: 0.375rem;
+
+    /* 桌面圆角：控件 6、卡片 8、标签 4 */
+    --fw-web-radius-control: 0.375rem;
+    --fw-web-radius-card: 0.5rem;
+    --fw-web-radius-sheet: 0.5rem;
+    --fw-web-radius-tag: 0.25rem;
+    --fw-web-radius-pill: var(--fw-mobile-radius-pill);
+
+    /* 桌面控件高度与行密度（antd default） */
+    --fw-web-control-height: 2rem;
+    --fw-web-control-height-sm: 1.5rem;
+    --fw-web-control-height-lg: 2.5rem;
+    --fw-web-row-padding-block: 1rem;
+    --fw-web-row-min-height: 3.375rem;
+    --fw-web-icon: 1rem;
+    --fw-web-icon-sm: 0.875rem;
+
+    /* 工作区限宽（D-15：整个工作区 1680 居中，≥1920 才体现） */
+    --fw-web-workspace-max: 105rem;
+
+    /* 共享组件的密度消费口径：默认旧 Web 取值，作用域内切换 */
+    --fw-density-control-height: 2.25rem;
+    --fw-density-control-height-sm: 2rem;
+    --fw-density-control-height-lg: 2.5rem;
+    --fw-density-row-padding-block: 1rem;
+    --fw-density-row-min-height: 3.375rem;
+    --fw-density-icon: 1rem;
+  }
+}

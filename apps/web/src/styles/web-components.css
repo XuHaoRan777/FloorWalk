@@ -1,0 +1,486 @@
+/* 共享组件新皮肤与统一交互状态（FW-054 AC-04，口径见 .visual/web/step1.md §7.2）。
+   颜色消费 --fw-web-*（随组件全局生效），尺寸消费 --fw-density-*（只有 .fw-web-next 内切桌面密度）。
+   .is-hover / .is-focus / .is-current 是对照页的强制状态，与真实伪类写在同一条声明里，保证两边一致。 */
+
+/* ── 按钮 ── */
+[data-slot='button'] {
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+[data-slot='button'][data-variant='default'] {
+  background: var(--fw-web-primary);
+  color: var(--fw-primary-foreground);
+}
+
+[data-slot='button'][data-variant='default']:hover:not(:disabled),
+[data-slot='button'][data-variant='default'].is-hover {
+  background: var(--fw-web-primary-strong);
+}
+
+[data-slot='button'][data-variant='default']:active:not(:disabled) {
+  background: var(--fw-web-primary-active);
+}
+
+[data-slot='button'][data-variant='outline'] {
+  border-color: var(--fw-web-line-strong);
+  background: var(--fw-web-surface);
+  color: var(--fw-web-ink);
+}
+
+[data-slot='button'][data-variant='outline']:hover:not(:disabled),
+[data-slot='button'][data-variant='outline'].is-hover {
+  border-color: var(--fw-web-primary);
+  color: var(--fw-web-primary-text);
+}
+
+[data-slot='button'][data-variant='secondary'] {
+  background: var(--fw-web-hover);
+  color: var(--fw-web-ink);
+}
+
+[data-slot='button'][data-variant='secondary']:hover:not(:disabled),
+[data-slot='button'][data-variant='secondary'].is-hover {
+  background: var(--fw-web-hover-strong);
+}
+
+[data-slot='button'][data-variant='ghost'] {
+  background: transparent;
+  color: var(--fw-web-ink);
+}
+
+[data-slot='button'][data-variant='ghost']:hover:not(:disabled),
+[data-slot='button'][data-variant='ghost'].is-hover {
+  background: var(--fw-web-hover);
+}
+
+[data-slot='button'][data-variant='destructive'] {
+  background: var(--fw-web-danger);
+  color: var(--fw-destructive-foreground);
+}
+
+[data-slot='button'][data-variant='destructive']:hover:not(:disabled),
+[data-slot='button'][data-variant='destructive'].is-hover {
+  background: var(--fw-web-danger-strong);
+}
+
+[data-slot='button'][data-variant='link'] {
+  background: transparent;
+  color: var(--fw-web-primary-text);
+  text-underline-offset: 4px;
+}
+
+[data-slot='button'][data-variant='link']:hover:not(:disabled),
+[data-slot='button'][data-variant='link'].is-hover {
+  text-decoration: underline;
+}
+
+[data-slot='button'][data-variant]:disabled {
+  border-color: var(--fw-web-line);
+  background: var(--fw-web-disabled-background);
+  color: var(--fw-web-disabled-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+[data-slot='button'][data-variant='ghost']:disabled,
+[data-slot='button'][data-variant='link']:disabled {
+  border-color: transparent;
+  background: transparent;
+}
+
+[data-slot='button']:focus-visible,
+[data-slot='button'].is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+[data-slot='button'][aria-invalid='true'] {
+  border-color: var(--fw-web-danger);
+}
+
+[data-slot='button'][aria-busy='true'] {
+  cursor: progress;
+}
+
+/* ── 输入类 ── */
+.fw-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--fw-density-control-height);
+  padding: 0 var(--fw-web-space-3);
+  border: 1px solid var(--fw-web-line-strong);
+  border-radius: var(--fw-radius-control);
+  background: var(--fw-web-surface);
+  color: var(--fw-web-ink);
+  font: inherit;
+  font-size: var(--fw-text-sm);
+  transition:
+    border-color var(--fw-motion-fast) var(--fw-ease-standard),
+    box-shadow var(--fw-motion-fast) var(--fw-ease-standard);
+}
+
+textarea.fw-input {
+  min-height: calc(var(--fw-density-control-height) * 2);
+  padding-block: var(--fw-web-space-2);
+}
+
+.fw-input:hover:not(:disabled),
+.fw-input.is-hover {
+  border-color: var(--fw-web-primary);
+}
+
+.fw-input:focus-visible,
+.fw-input.is-focus {
+  border-color: var(--fw-web-primary);
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+  box-shadow: var(--fw-web-focus-glow);
+}
+
+.fw-input[aria-invalid='true'],
+.fw-input.is-invalid {
+  border-color: var(--fw-web-danger);
+}
+
+.fw-input:disabled,
+.fw-input.is-disabled {
+  border-color: var(--fw-web-line);
+  background: var(--fw-web-disabled-background);
+  color: var(--fw-web-disabled-text);
+  cursor: not-allowed;
+}
+
+.fw-field-error {
+  display: flex;
+  align-items: center;
+  gap: var(--fw-web-space-1);
+  color: var(--fw-web-danger-text);
+  font-size: var(--fw-web-text-sm);
+}
+
+/* ── 状态标签 C13 ── */
+.fw-status-tag {
+  display: inline-flex;
+  min-height: 1.375rem;
+  align-items: center;
+  padding: 0 var(--fw-web-space-2);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-tag);
+  background: var(--fw-web-hover);
+  color: var(--fw-web-muted);
+  font-size: var(--fw-web-text-sm);
+  line-height: var(--fw-web-leading-tight);
+  white-space: nowrap;
+}
+
+.fw-status-tag[data-tone='primary'] {
+  border-color: var(--fw-web-primary-soft);
+  background: var(--fw-web-primary-tint);
+  color: var(--fw-web-primary-text);
+}
+
+.fw-status-tag[data-tone='success'] {
+  border-color: var(--fw-web-success-tint);
+  background: var(--fw-web-success-tint);
+  color: var(--fw-web-success-text);
+}
+
+.fw-status-tag[data-tone='warning'] {
+  border-color: var(--fw-web-warning-tint);
+  background: var(--fw-web-warning-tint);
+  color: var(--fw-web-warning-text);
+}
+
+.fw-status-tag[data-tone='danger'] {
+  border-color: var(--fw-web-danger-tint);
+  background: var(--fw-web-danger-tint);
+  color: var(--fw-web-danger-text);
+}
+
+.fw-status-tag[data-tone='change'] {
+  border-color: var(--fw-web-change-tint);
+  background: var(--fw-web-change-tint);
+  color: var(--fw-web-change-text);
+}
+
+.fw-status-tag[data-tone='muted'] {
+  border-color: var(--fw-web-line);
+  background: var(--fw-web-surface);
+  color: var(--fw-web-disabled-text);
+}
+
+/* ── 页头 C03：单排 标题 / 筛选 / 主操作 ── */
+.fw-page-header {
+  align-items: center;
+  gap: var(--fw-web-space-4);
+}
+
+.fw-page-header__title {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.fw-page-header__filters,
+.fw-page-header__actions {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fw-web-space-2);
+}
+
+/* ── 空 / 加载 / 出错 C07～C09 ── */
+.fw-state--local {
+  min-height: 0;
+  padding: var(--fw-web-space-3);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.fw-state__action {
+  margin-left: auto;
+}
+
+.fw-skeleton {
+  display: block;
+  border-radius: var(--fw-web-radius-tag);
+  background: linear-gradient(
+    90deg,
+    var(--fw-web-hover) 25%,
+    var(--fw-web-line) 37%,
+    var(--fw-web-hover) 63%
+  );
+  background-size: 400% 100%;
+  animation: fw-skeleton-shimmer 1.4s ease infinite;
+}
+
+@keyframes fw-skeleton-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fw-skeleton {
+    animation: none;
+  }
+}
+
+.fw-skeleton-row {
+  display: grid;
+  gap: var(--fw-web-space-2);
+  padding-block: var(--fw-density-row-padding-block);
+  border-bottom: 1px solid var(--fw-web-line);
+}
+
+.fw-skeleton-card {
+  display: grid;
+  gap: var(--fw-web-space-3);
+  padding: var(--fw-web-space-4);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-card);
+}
+
+.fw-error-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--fw-web-space-2);
+  padding: var(--fw-web-space-3);
+  border: 1px solid var(--fw-web-danger-tint);
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-danger-tint);
+  color: var(--fw-web-danger-text);
+  font-size: var(--fw-text-sm);
+}
+
+.fw-error-banner--field {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.fw-error-banner__retry {
+  margin-left: auto;
+}
+
+/* ── 确认弹窗 C10 / C39 ── */
+.fw-confirm__input {
+  display: grid;
+  gap: var(--fw-web-space-2);
+  font-size: var(--fw-text-sm);
+}
+
+/* ── 提交反馈 C11 ── */
+.fw-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--fw-web-space-2);
+  padding: var(--fw-web-space-3);
+  border: 1px solid var(--fw-web-success-tint);
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-success-tint);
+  color: var(--fw-web-success-text);
+  font-size: var(--fw-text-sm);
+}
+
+/* ── 头像 C24 ── */
+.fw-avatar {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 2.25rem;
+  place-items: center;
+  border-radius: var(--fw-web-radius-pill);
+  background: var(--fw-web-primary-soft);
+  color: var(--fw-web-primary-text);
+  font-size: var(--fw-web-text-sm);
+  object-fit: cover;
+}
+
+/* ── 侧栏 C01：菜单项与品牌区（全局生效，控制台与对照页同一套） ── */
+[data-slot='sidebar-header'] a:hover {
+  background: var(--fw-web-hover);
+}
+
+[data-sidebar='menu-button'] {
+  color: var(--fw-web-muted);
+}
+
+[data-sidebar='menu-button']:hover,
+[data-sidebar='menu-button'].is-hover {
+  background: var(--fw-web-hover);
+}
+
+[data-sidebar='menu-button'][data-active='true'],
+[data-sidebar='menu-button'].is-current {
+  background: var(--fw-web-selected);
+  color: var(--fw-web-selected-text);
+  box-shadow: inset 2px 0 var(--fw-web-primary);
+}
+
+[data-sidebar='menu-button'][data-active='true']:hover,
+[data-sidebar='menu-button'].is-current.is-hover {
+  background: var(--fw-web-selected-hover);
+}
+
+[data-sidebar='menu-button']:focus-visible,
+[data-sidebar='menu-button'].is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+/* 对照页里的侧栏样张：用 collapsible="none" 的真实 Sidebar，容器改为静态高度 */
+.fw-sidebar-demo {
+  min-height: 0;
+}
+
+.fw-sidebar-demo [data-slot='sidebar'] {
+  width: 15rem;
+  height: auto;
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-card);
+  background: var(--fw-web-surface);
+}
+
+/* 账户菜单向上弹出：展开态样张预留弹出空间，避免盖住上方样张 */
+.fw-account-demo--open {
+  padding-top: 6.5rem;
+}
+
+/* ── Tooltip C42：深色浮层，键盘焦点触发、Esc 隐藏由 Radix 负责 ── */
+[data-slot='tooltip-content'] {
+  border-radius: var(--fw-web-radius-control);
+  background: var(--fw-web-ink);
+  color: var(--fw-web-surface);
+  font-size: var(--fw-text-sm);
+}
+
+[data-slot='tooltip-content'] > svg {
+  background: var(--fw-web-ink);
+  fill: var(--fw-web-ink);
+}
+
+/* ── 审核项卡 C43 ── */
+.fw-review-item h3 {
+  font-size: var(--fw-text-base);
+}
+
+/* ── 照片证据 C44 ── */
+.fw-evidence {
+  border-color: var(--fw-web-line);
+  background: var(--fw-web-hover);
+}
+
+.fw-evidence--loading,
+.fw-evidence--failed {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-content: center;
+  justify-items: center;
+  gap: var(--fw-web-space-2);
+  border: 1px solid var(--fw-web-line);
+  border-radius: var(--fw-web-radius-control);
+  color: var(--fw-web-muted);
+}
+
+.fw-evidence--failed {
+  border-color: var(--fw-web-danger-tint);
+  background: var(--fw-web-danger-tint);
+  color: var(--fw-web-danger-text);
+}
+
+.fw-evidence__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.fw-evidence__open:focus-visible,
+.fw-evidence__open.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: 2px;
+}
+
+/* ── 聊天气泡 C45 ── */
+.fw-chat-message {
+  border-left-color: var(--fw-web-line-strong);
+}
+
+.fw-chat-message--pending {
+  opacity: 0.6;
+}
+
+.fw-chat-message--failed {
+  border-left-color: var(--fw-web-danger);
+}
+
+/* ── 可点列表行 C16：整行焦点描边内缩，避免被相邻行裁掉 ── */
+.fw-list-row:focus-visible,
+.fw-list-row.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: -2px;
+}
+
+/* ── 通知行：悬停中性底，未读靠标签与主色点表达 ── */
+.fw-notification-row:hover:not(:disabled),
+.fw-notification-row.is-hover {
+  background: var(--fw-web-hover);
+}
+
+.fw-notification-row:focus-visible,
+.fw-notification-row.is-focus {
+  outline: 2px solid var(--fw-web-focus);
+  outline-offset: -2px;
+}
+
+.fw-chat-message[data-role='admin'] {
+  border-left-color: var(--fw-web-primary);
+}

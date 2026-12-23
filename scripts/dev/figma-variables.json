@@ -1,0 +1,1168 @@
+{
+  "source": "Figma Plugin API via official remote MCP use_figma: getLocalVariableCollectionsAsync() + getLocalVariablesAsync()",
+  "fileKey": "bGpPXwKvSOe9jiOLxAlATm",
+  "exportedAt": "2026-12-01",
+  "note": "Professional 套餐没有变量 REST 接口（/v1/files/:key/variables/local 仅 Enterprise Full 席位）。改 Figma 变量后用 use_figma 重新导出本文件，再跑 figma-tokens.mjs。",
+  "collections": [
+    {
+      "name": "FloorWalk Color Primitives",
+      "defaultMode": "Value",
+      "count": 25
+    },
+    {
+      "name": "FloorWalk Color",
+      "defaultMode": "Value",
+      "count": 25
+    },
+    {
+      "name": "FloorWalk Brand",
+      "defaultMode": "Value",
+      "count": 2
+    },
+    {
+      "name": "FloorWalk Metrics",
+      "defaultMode": "Value",
+      "count": 24
+    },
+    {
+      "name": "FloorWalk Typography",
+      "defaultMode": "Value",
+      "count": 2
+    }
+  ],
+  "variables": [
+    {
+      "name": "primary",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#1677FF",
+      "alias": null,
+      "resolved": "#1677FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "primary-pressed",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#0958D9",
+      "alias": null,
+      "resolved": "#0958D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-pressed)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "primary-soft",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#E6F4FF",
+      "alias": null,
+      "resolved": "#E6F4FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-soft)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "primary-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#0958D9",
+      "alias": null,
+      "resolved": "#0958D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "primary-tint",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#E6F4FF",
+      "alias": null,
+      "resolved": "#E6F4FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-tint)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "success",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#52C41A",
+      "alias": null,
+      "resolved": "#52C41A",
+      "codeSyntax": {
+        "WEB": "var(--fw-success)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "success-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#389E0D",
+      "alias": null,
+      "resolved": "#389E0D",
+      "codeSyntax": {
+        "WEB": "var(--fw-success-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "success-tint",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#F6FFED",
+      "alias": null,
+      "resolved": "#F6FFED",
+      "codeSyntax": {
+        "WEB": "var(--fw-success-tint)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "warning",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#FAAD14",
+      "alias": null,
+      "resolved": "#FAAD14",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "warning-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#D48806",
+      "alias": null,
+      "resolved": "#D48806",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "warning-tint",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#FFFBE6",
+      "alias": null,
+      "resolved": "#FFFBE6",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning-tint)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "danger",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#FF4D4F",
+      "alias": null,
+      "resolved": "#FF4D4F",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "danger-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#CF1322",
+      "alias": null,
+      "resolved": "#CF1322",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "danger-tint",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#FFF1F0",
+      "alias": null,
+      "resolved": "#FFF1F0",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger-tint)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "change",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#722ED1",
+      "alias": null,
+      "resolved": "#722ED1",
+      "codeSyntax": {
+        "WEB": "var(--fw-change)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "change-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#531DAB",
+      "alias": null,
+      "resolved": "#531DAB",
+      "codeSyntax": {
+        "WEB": "var(--fw-change-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "change-tint",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#F9F0FF",
+      "alias": null,
+      "resolved": "#F9F0FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-change-tint)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "disabled",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#BFBFBF",
+      "alias": null,
+      "resolved": "#BFBFBF",
+      "codeSyntax": {
+        "WEB": "var(--fw-disabled)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "disabled-text",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#8C8C8C",
+      "alias": null,
+      "resolved": "#8C8C8C",
+      "codeSyntax": {
+        "WEB": "var(--fw-disabled-text)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "ink",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#1F1F1F",
+      "alias": null,
+      "resolved": "#1F1F1F",
+      "codeSyntax": {
+        "WEB": "var(--fw-ink)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "muted",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#595959",
+      "alias": null,
+      "resolved": "#595959",
+      "codeSyntax": {
+        "WEB": "var(--fw-muted)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "line",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#F0F0F0",
+      "alias": null,
+      "resolved": "#F0F0F0",
+      "codeSyntax": {
+        "WEB": "var(--fw-line)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "group",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#F5F5F5",
+      "alias": null,
+      "resolved": "#F5F5F5",
+      "codeSyntax": {
+        "WEB": "var(--fw-group)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "white",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#FFFFFF",
+      "alias": null,
+      "resolved": "#FFFFFF",
+      "codeSyntax": {
+        "WEB": "var(--fw-white)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "border-secondary",
+      "collection": "FloorWalk Color Primitives",
+      "resolvedType": "COLOR",
+      "value": "#D9D9D9",
+      "alias": null,
+      "resolved": "#D9D9D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-border-secondary)"
+      },
+      "scopes": []
+    },
+    {
+      "name": "color/primary",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "primary"
+      },
+      "alias": "primary",
+      "resolved": "#1677FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/primary-pressed",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "primary-pressed"
+      },
+      "alias": "primary-pressed",
+      "resolved": "#0958D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-pressed)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/primary-soft",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "primary-soft"
+      },
+      "alias": "primary-soft",
+      "resolved": "#E6F4FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-soft)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/primary-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "primary-text"
+      },
+      "alias": "primary-text",
+      "resolved": "#0958D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/primary-tint",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "primary-tint"
+      },
+      "alias": "primary-tint",
+      "resolved": "#E6F4FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-primary-tint)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/success",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "success"
+      },
+      "alias": "success",
+      "resolved": "#52C41A",
+      "codeSyntax": {
+        "WEB": "var(--fw-success)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/success-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "success-text"
+      },
+      "alias": "success-text",
+      "resolved": "#389E0D",
+      "codeSyntax": {
+        "WEB": "var(--fw-success-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/success-tint",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "success-tint"
+      },
+      "alias": "success-tint",
+      "resolved": "#F6FFED",
+      "codeSyntax": {
+        "WEB": "var(--fw-success-tint)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/warning",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "warning"
+      },
+      "alias": "warning",
+      "resolved": "#FAAD14",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/warning-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "warning-text"
+      },
+      "alias": "warning-text",
+      "resolved": "#D48806",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/warning-tint",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "warning-tint"
+      },
+      "alias": "warning-tint",
+      "resolved": "#FFFBE6",
+      "codeSyntax": {
+        "WEB": "var(--fw-warning-tint)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/danger",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "danger"
+      },
+      "alias": "danger",
+      "resolved": "#FF4D4F",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/danger-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "danger-text"
+      },
+      "alias": "danger-text",
+      "resolved": "#CF1322",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/danger-tint",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "danger-tint"
+      },
+      "alias": "danger-tint",
+      "resolved": "#FFF1F0",
+      "codeSyntax": {
+        "WEB": "var(--fw-danger-tint)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/change",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "change"
+      },
+      "alias": "change",
+      "resolved": "#722ED1",
+      "codeSyntax": {
+        "WEB": "var(--fw-change)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/change-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "change-text"
+      },
+      "alias": "change-text",
+      "resolved": "#531DAB",
+      "codeSyntax": {
+        "WEB": "var(--fw-change-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/change-tint",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "change-tint"
+      },
+      "alias": "change-tint",
+      "resolved": "#F9F0FF",
+      "codeSyntax": {
+        "WEB": "var(--fw-change-tint)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/disabled",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "disabled"
+      },
+      "alias": "disabled",
+      "resolved": "#BFBFBF",
+      "codeSyntax": {
+        "WEB": "var(--fw-disabled)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/disabled-text",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "disabled-text"
+      },
+      "alias": "disabled-text",
+      "resolved": "#8C8C8C",
+      "codeSyntax": {
+        "WEB": "var(--fw-disabled-text)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/ink",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "ink"
+      },
+      "alias": "ink",
+      "resolved": "#1F1F1F",
+      "codeSyntax": {
+        "WEB": "var(--fw-ink)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/muted",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "muted"
+      },
+      "alias": "muted",
+      "resolved": "#595959",
+      "codeSyntax": {
+        "WEB": "var(--fw-muted)"
+      },
+      "scopes": [
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/line",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "line"
+      },
+      "alias": "line",
+      "resolved": "#F0F0F0",
+      "codeSyntax": {
+        "WEB": "var(--fw-line)"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ]
+    },
+    {
+      "name": "color/group",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "group"
+      },
+      "alias": "group",
+      "resolved": "#F5F5F5",
+      "codeSyntax": {
+        "WEB": "var(--fw-group)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "color/white",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "white"
+      },
+      "alias": "white",
+      "resolved": "#FFFFFF",
+      "codeSyntax": {
+        "WEB": "var(--fw-white)"
+      },
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL",
+        "TEXT_FILL"
+      ]
+    },
+    {
+      "name": "color/border-secondary",
+      "collection": "FloorWalk Color",
+      "resolvedType": "COLOR",
+      "value": {
+        "type": "VARIABLE_ALIAS",
+        "name": "border-secondary"
+      },
+      "alias": "border-secondary",
+      "resolved": "#D9D9D9",
+      "codeSyntax": {
+        "WEB": "var(--fw-border-secondary)"
+      },
+      "scopes": [
+        "STROKE_COLOR"
+      ]
+    },
+    {
+      "name": "logo-mark-stroke",
+      "collection": "FloorWalk Brand",
+      "resolvedType": "COLOR",
+      "value": "#365DE8",
+      "alias": null,
+      "resolved": "#365DE8",
+      "codeSyntax": {
+        "WEB": "var(--fw-brand-mark-stroke)"
+      },
+      "scopes": [
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "logo-dot",
+      "collection": "FloorWalk Brand",
+      "resolvedType": "COLOR",
+      "value": "#058D84",
+      "alias": null,
+      "resolved": "#058D84",
+      "codeSyntax": {
+        "WEB": "var(--fw-brand-dot)"
+      },
+      "scopes": [
+        "SHAPE_FILL"
+      ]
+    },
+    {
+      "name": "spacing/space-1",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 4,
+      "alias": null,
+      "resolved": 4,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-1)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-2",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 8,
+      "alias": null,
+      "resolved": 8,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-2)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-3",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 12,
+      "alias": null,
+      "resolved": 12,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-3)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-4",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 16,
+      "alias": null,
+      "resolved": 16,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-4)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-5",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 20,
+      "alias": null,
+      "resolved": 20,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-5)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-6",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 24,
+      "alias": null,
+      "resolved": 24,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-6)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-8",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 32,
+      "alias": null,
+      "resolved": 32,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-8)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-10",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 40,
+      "alias": null,
+      "resolved": 40,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-10)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-1px",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 1,
+      "alias": null,
+      "resolved": 1,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-1px)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-2px",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 2,
+      "alias": null,
+      "resolved": 2,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-2px)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "spacing/space-6px",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 6,
+      "alias": null,
+      "resolved": 6,
+      "codeSyntax": {
+        "WEB": "var(--fw-space-6px)"
+      },
+      "scopes": [
+        "GAP"
+      ]
+    },
+    {
+      "name": "shape/radius/sm",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 6,
+      "alias": null,
+      "resolved": 6,
+      "codeSyntax": {
+        "WEB": "var(--fw-sm)"
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ]
+    },
+    {
+      "name": "shape/radius/control",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 10,
+      "alias": null,
+      "resolved": 10,
+      "codeSyntax": {
+        "WEB": "var(--fw-control)"
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ]
+    },
+    {
+      "name": "shape/radius/photo",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 16,
+      "alias": null,
+      "resolved": 16,
+      "codeSyntax": {
+        "WEB": "var(--fw-photo)"
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ]
+    },
+    {
+      "name": "shape/radius/card",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 20,
+      "alias": null,
+      "resolved": 20,
+      "codeSyntax": {
+        "WEB": "var(--fw-card)"
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ]
+    },
+    {
+      "name": "shape/radius/pill",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 999,
+      "alias": null,
+      "resolved": 999,
+      "codeSyntax": {
+        "WEB": "var(--fw-pill)"
+      },
+      "scopes": [
+        "CORNER_RADIUS"
+      ]
+    },
+    {
+      "name": "type/size-xs",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 11,
+      "alias": null,
+      "resolved": 11,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-xs)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-sm",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 12,
+      "alias": null,
+      "resolved": 12,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-sm)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-md",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 14,
+      "alias": null,
+      "resolved": 14,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-md)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-lg",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 16,
+      "alias": null,
+      "resolved": 16,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-lg)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-xl",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 20,
+      "alias": null,
+      "resolved": 20,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-xl)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-2xl",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 24,
+      "alias": null,
+      "resolved": 24,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-2xl)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "type/size-display",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 30,
+      "alias": null,
+      "resolved": 30,
+      "codeSyntax": {
+        "WEB": "var(--fw-size-display)"
+      },
+      "scopes": [
+        "FONT_SIZE"
+      ]
+    },
+    {
+      "name": "touch-size",
+      "collection": "FloorWalk Metrics",
+      "resolvedType": "FLOAT",
+      "value": 44,
+      "alias": null,
+      "resolved": 44,
+      "codeSyntax": {
+        "WEB": "var(--fw-touch-size)"
+      },
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ]
+    },
+    {
+      "name": "type/font/display",
+      "collection": "FloorWalk Typography",
+      "resolvedType": "STRING",
+      "value": "LXGW WenKai GB",
+      "alias": null,
+      "resolved": "LXGW WenKai GB",
+      "codeSyntax": {
+        "WEB": "var(--fw-font-display)"
+      },
+      "scopes": [
+        "FONT_FAMILY"
+      ]
+    },
+    {
+      "name": "type/font/body",
+      "collection": "FloorWalk Typography",
+      "resolvedType": "STRING",
+      "value": "IBM Plex Sans",
+      "alias": null,
+      "resolved": "IBM Plex Sans",
+      "codeSyntax": {
+        "WEB": "var(--fw-font-body)"
+      },
+      "scopes": [
+        "FONT_FAMILY"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+# FloorWalk 展示环境。服务器只运行本机打包好的镜像，不在服务器上构建，步骤见 deploy.md。
+#
+# 服务器目录 /home/apps/floorwalk/（全部平铺，与本文件同级）：
+#   docker-compose.yml  .env  floorwalk-api.tar  floorwalk-web.tar  floorwalk-mobile.tar
+#
+# .env 只有一份（模板 deploy/.env.example）。compose 启动时读同目录 .env 做 ${VAR} 插值，
+# 只有 api 拿运行期配置；web、mobile 是静态站点，API 地址在打包时已写进 JS，运行期不读配置。
+# 不映射任何宿主机端口：宿主机 80/443 由共享边缘代理 edge-caddy（/home/apps/edge-caddy）独占，
+# 它经 uc-docker-net-shared 把三个域名转发到下面三个容器，证书也由它申请和保存。
+# PostgreSQL 是服务器上已有的容器 ucloud-pg18，api 经共享网络按容器名访问；本项目不用 Redis。
+# 共享网络上还有其他项目，容器名都带 floorwalk- 前缀，不用 api、web 这种可能重名的服务名访问。
+
+services:
+  api:
+    image: floorwalk-api:latest
+    container_name: floorwalk-api
+    environment:
+      NODE_ENV: production
+      # 容器内监听所有网卡，只有 Docker 网络内的容器（边缘代理）能连上。
+      HOST: 0.0.0.0
+      PORT: 3018
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      API_PUBLIC_BASE_URL: ${API_PUBLIC_BASE_URL:-https://fw-api.codexu-studio.com}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://fw-web.codexu-studio.com,https://fw-mobile.codexu-studio.com}
+      STORAGE_DRIVER: ${STORAGE_DRIVER:-oss}
+      # 只在 STORAGE_DRIVER=local 时使用；头像在 oss 驱动下同样存 OSS。
+      STORAGE_DIR: /data/storage
+      OSS_REGION: ${OSS_REGION:-}
+      OSS_BUCKET: ${OSS_BUCKET:-}
+      OSS_ACCESS_KEY_ID: ${OSS_ACCESS_KEY_ID:-}
+      OSS_ACCESS_KEY_SECRET: ${OSS_ACCESS_KEY_SECRET:-}
+      OSS_PREFIX: ${OSS_PREFIX:-}
+      OSS_ENDPOINT: ${OSS_ENDPOINT:-}
+      MAIL_DRIVER: ${MAIL_DRIVER:-resend}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_TEMPLATE_ID: ${RESEND_TEMPLATE_ID:-verification-code}
+      AI_REVIEW_DRIVER: ${AI_REVIEW_DRIVER:-fake}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+    volumes:
+      - storage:/data/storage
+    restart: unless-stopped
+    networks:
+      - shared
+
+  web:
+    image: floorwalk-web:latest
+    container_name: floorwalk-web
+    restart: unless-stopped
+    networks:
+      - shared
+
+  mobile:
+    image: floorwalk-mobile:latest
+    container_name: floorwalk-mobile
+    restart: unless-stopped
+    networks:
+      - shared
+
+volumes:
+  # STORAGE_DRIVER=local 时照片和头像落在这里；oss 驱动下保持为空。
+  storage:
+    name: floorwalk-storage
+
+networks:
+  # 服务器上已有的共享网络，edge-caddy 和 ucloud-pg18 已接入。
+  shared:
+    external: true
+    name: uc-docker-net-shared

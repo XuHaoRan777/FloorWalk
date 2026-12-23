@@ -1,0 +1,79 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import 'nativewind/theme';
+@import '../../packages/tokens/tokens.css';
+
+@layer theme {
+  :root {
+    --fw-background: #FFFFFF;
+    --fw-foreground: #1F1F1F;
+    --fw-card: #FFFFFF;
+    --fw-card-foreground: #1F1F1F;
+    --fw-popover: #FFFFFF;
+    --fw-popover-foreground: #1F1F1F;
+    --fw-primary: #1677FF;
+    --fw-primary-foreground: #FFFFFF;
+    --fw-secondary: #F5F5F5;
+    --fw-secondary-foreground: #595959;
+    --fw-muted: #F5F5F5;
+    --fw-muted-foreground: #595959;
+    --fw-accent: #722ED1;
+    --fw-accent-foreground: #FFFFFF;
+    --fw-destructive: #FF4D4F;
+    --fw-destructive-foreground: #CF1322;
+    --fw-success: #52C41A;
+    --fw-success-foreground: #389E0D;
+    --fw-warning: #FAAD14;
+    --fw-warning-foreground: #D48806;
+    --fw-border: #F0F0F0;
+    --fw-input: #BFBFBF;
+    --fw-ring: #1677FF;
+    --fw-overlay: #1F1F1F;
+    --fw-ground: #FFFFFF;
+    --fw-surface: #FFFFFF;
+    --fw-raised: #FFFFFF;
+    --fw-active: #E6F4FF;
+    --fw-rule: #F0F0F0;
+    --fw-positive-background: #FFFFFF;
+    --fw-positive-foreground: #389E0D;
+    --fw-negative-background: #FFFFFF;
+    --fw-negative-foreground: #CF1322;
+    --fw-warning-background: #FFFFFF;
+    --fw-neutral-background: #F5F5F5;
+    --fw-neutral-foreground: #595959;
+    --fw-chart-1: #1677FF;
+    --fw-chart-2: #52C41A;
+    --fw-chart-3: #FAAD14;
+    --fw-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --fw-font-web-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --fw-font-display: 'LXGW WenKai GB', sans-serif;
+  }
+}
+
+@theme inline {
+  --color-sidebar: var(--fw-background);
+  --color-sidebar-foreground: var(--fw-foreground);
+  --color-sidebar-primary: var(--fw-primary);
+  --color-sidebar-primary-foreground: var(--fw-primary-foreground);
+  --color-sidebar-accent: var(--fw-accent);
+  --color-sidebar-accent-foreground: var(--fw-accent-foreground);
+  --color-sidebar-border: var(--fw-border);
+  --color-sidebar-ring: var(--fw-ring);
+  --color-mobile-background: var(--fw-mobile-background);
+  --color-mobile-surface: var(--fw-mobile-surface);
+  --color-mobile-foreground: var(--fw-mobile-foreground);
+  --color-mobile-muted-foreground: var(--fw-mobile-muted-foreground);
+  --color-mobile-border: var(--fw-mobile-border);
+  --color-mobile-route: var(--fw-mobile-route);
+  --color-mobile-route-strong: var(--fw-mobile-route-strong);
+  --color-mobile-success: var(--fw-mobile-success);
+  --color-mobile-success-background: var(--fw-mobile-success-background);
+  --color-mobile-warning: var(--fw-mobile-warning);
+  --color-mobile-warning-background: var(--fw-mobile-warning-background);
+  --color-mobile-danger: var(--fw-mobile-danger);
+  --color-mobile-danger-background: var(--fw-mobile-danger-background);
+  --color-mobile-pressed-background: var(--fw-mobile-pressed-background);
+  --color-mobile-disabled-background: var(--fw-mobile-disabled-background);
+  --color-mobile-disabled-foreground: var(--fw-mobile-disabled-foreground);
+}

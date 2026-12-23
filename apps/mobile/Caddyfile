@@ -1,0 +1,14 @@
+# Mobile（Expo Web 导出）容器内的 Caddy：只托管静态文件，监听容器内 80，不申请证书。
+# 公网 HTTPS 由服务器共享边缘代理 edge-caddy 终止后转发到这里，见 deploy/deploy.md。
+:80 {
+	encode zstd gzip
+	root * /srv
+	# Expo 导出的 JS（_expo/static）和资源（assets）文件名带 hash，可以长期缓存；其余每次校验。
+	@hashed path /_expo/static/* /assets/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@other not path /_expo/static/* /assets/*
+	header @other Cache-Control "no-cache"
+	# Expo Router 单页输出：没有对应文件的路径都回到 index.html。
+	try_files {path} /index.html
+	file_server
+}

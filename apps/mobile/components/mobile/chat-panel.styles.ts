@@ -1,0 +1,113 @@
+import { StyleSheet } from 'react-native';
+import tokens from '../../mobile-tokens.json';
+
+export const styles = StyleSheet.create({
+  screenPanel: { flex: 1, minHeight: 0 },
+  embeddedPanel: { borderRadius: tokens.mobileRadius.control },
+  screenMessageList: { flex: 1, minHeight: 0 },
+  embeddedMessageList: { maxHeight: 320 },
+  messageListContent: {
+    flexGrow: 1,
+    gap: tokens.mobileSpace.xxxl,
+    paddingVertical: tokens.mobileSpace.sm,
+  },
+  loadingState: {
+    alignItems: 'center',
+    flexGrow: 1,
+    gap: tokens.mobileSpace.sm,
+    justifyContent: 'center',
+    padding: tokens.mobileSpace.xxl,
+  },
+  emptyState: {
+    alignSelf: 'center',
+    flexGrow: 1,
+    maxWidth: 360,
+    width: '100%',
+  },
+  screenEmptyState: {
+    alignSelf: 'center',
+    borderColor: tokens.mobile.border,
+    borderRadius: tokens.mobileRadius.control,
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    marginTop: tokens.mobileSpace.md,
+    maxWidth: 360,
+    minHeight: 148,
+    width: '100%',
+  },
+  // 聊天气泡 248:27：外层只排作者行与气泡，本人靠右、对方靠左；相邻两条之间 32（帧 432:681 / 432:892）。
+  message: {
+    alignItems: 'flex-start',
+    alignSelf: 'stretch',
+    gap: tokens.mobileSpace.sm,
+  },
+  messageOwn: { alignItems: 'flex-end' },
+  messageMetadata: {
+    alignItems: 'center',
+    columnGap: tokens.mobileSpace.xs,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    maxWidth: '100%',
+  },
+  messageMetadataOwn: { justifyContent: 'flex-end' },
+  messageAuthor: { flexShrink: 1 },
+  bubble: {
+    borderColor: tokens.mobile.border,
+    borderRadius: tokens.mobileRadius.control,
+    borderWidth: 1,
+    gap: tokens.mobileSpace.sm,
+    maxWidth: 236,
+    padding: tokens.mobileSpace.md,
+  },
+  bubbleOwn: { backgroundColor: tokens.mobile.primarySoft },
+  bubbleOther: { backgroundColor: tokens.mobile.surface },
+  messageBody: { flexShrink: 1 },
+  // 图片消息 248:376：图在气泡内、正文在下，宽＝气泡内宽 212。
+  chatImage: {
+    backgroundColor: tokens.mobile.disabledBackground,
+    borderRadius: tokens.mobileRadius.control,
+    height: 140,
+    maxWidth: '100%',
+    width: 212,
+  },
+  // 输入区 432:681：与消息区同在 20 页边内，不加顶分隔线；输入框 48 高，下一行 44 高按钮。
+  composer: {
+    backgroundColor: tokens.mobile.surface,
+    gap: tokens.mobileSpace.md,
+    paddingTop: tokens.mobileSpace.md,
+  },
+  composerRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: tokens.mobileSpace.md,
+  },
+  composerCount: { flex: 1, textAlign: 'right' },
+  imageButton: {
+    alignItems: 'center',
+    borderColor: tokens.mobile.border,
+    borderRadius: tokens.mobileRadius.control,
+    borderWidth: 1,
+    height: 44,
+    justifyContent: 'center',
+    width: 44,
+  },
+  imageButtonPressed: { backgroundColor: tokens.mobile.primarySoft },
+  messageInput: {
+    backgroundColor: tokens.mobile.surface,
+    borderColor: tokens.mobile.input,
+    borderRadius: tokens.mobileRadius.control,
+    borderWidth: 1,
+    color: tokens.mobile.foreground,
+    fontSize: tokens.mobileType.base,
+    lineHeight: Math.round(tokens.mobileType.base * 1.5),
+    maxHeight: 96,
+    minHeight: 48,
+    minWidth: 0,
+    paddingHorizontal: tokens.mobileSpace.md,
+    paddingVertical: tokens.mobileSpace.md,
+    textAlignVertical: 'center',
+  },
+  sendButton: { minWidth: 94, paddingHorizontal: tokens.mobileSpace.lg },
+  // 「加载更早」「重新加载聊天」按内容宽靠左（帧 432:708），不拉满整行。
+  inlineButton: { alignSelf: 'flex-start' },
+});

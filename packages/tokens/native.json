@@ -1,0 +1,140 @@
+{
+  "colors": {
+    "background": "#f2f5fb",
+    "foreground": "#202944",
+    "card": "#ffffff",
+    "cardForeground": "#202944",
+    "primary": "#365de8",
+    "primaryForeground": "#ffffff",
+    "secondary": "#edf2ff",
+    "secondaryForeground": "#34416b",
+    "muted": "#edf0f6",
+    "mutedForeground": "#616f88",
+    "accent": "#058d84",
+    "accentForeground": "#ffffff",
+    "destructive": "#c63f51",
+    "destructiveForeground": "#ffffff",
+    "success": "#178567",
+    "successForeground": "#155747",
+    "warning": "#bc750e",
+    "warningForeground": "#78500d",
+    "border": "#e0e6f0",
+    "input": "#cbd5e4",
+    "ring": "#365de8",
+    "ground": "#f2f5fb",
+    "surface": "#ffffff",
+    "raised": "#edf2ff",
+    "active": "#eaf0ff",
+    "rule": "#e8edf4",
+    "positiveBackground": "#e1f5f2",
+    "positiveForeground": "#17675d",
+    "negativeBackground": "#fff0f2",
+    "negativeForeground": "#8f2937",
+    "warningBackground": "#fff5df",
+    "neutralBackground": "#edf0f6",
+    "neutralForeground": "#48556c",
+    "chart1": "#365de8",
+    "chart2": "#058d84",
+    "chart3": "#bc750e"
+  },
+  "mobile": {
+    "background": "#ffffff",
+    "surface": "#ffffff",
+    "foreground": "#1f1f1f",
+    "mutedForeground": "#595959",
+    "border": "#f0f0f0",
+    "input": "#d9d9d9",
+    "primary": "#1677ff",
+    "primaryPressed": "#0958d9",
+    "primarySoft": "#e6f4ff",
+    "primaryText": "#0958d9",
+    "primaryTint": "#e6f4ff",
+    "route": "#1677ff",
+    "routeStrong": "#0958d9",
+    "success": "#52c41a",
+    "successText": "#389e0d",
+    "successTint": "#f6ffed",
+    "successBackground": "#f6ffed",
+    "warning": "#faad14",
+    "warningText": "#d48806",
+    "warningTint": "#fffbe6",
+    "warningBackground": "#fffbe6",
+    "danger": "#ff4d4f",
+    "dangerText": "#cf1322",
+    "dangerTint": "#fff1f0",
+    "dangerBackground": "#fff1f0",
+    "change": "#722ed1",
+    "changeText": "#531dab",
+    "changeTint": "#f9f0ff",
+    "pressedBackground": "#e6f4ff",
+    "disabled": "#bfbfbf",
+    "disabledBackground": "#f5f5f5",
+    "disabledForeground": "#8c8c8c",
+    "overlay": "#1f1f1f",
+    "logoMarkStroke": "#365de8",
+    "logoDot": "#058d84"
+  },
+  "mobileSpace": {
+    "unit": 4,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "xxl": 24,
+    "xxxl": 32,
+    "display": 40
+  },
+  "mobileRadius": {
+    "control": 10,
+    "primary": 10,
+    "card": 20,
+    "photo": 16,
+    "large": 24,
+    "pill": 9999
+  },
+  "mobileType": {
+    "xs": 11,
+    "sm": 12,
+    "base": 14,
+    "lg": 16,
+    "title": 20,
+    "xl": 20,
+    "2xl": 24,
+    "display": 30
+  },
+  "mobileShadow": {
+    "card": "0 2px 10px rgba(31, 31, 31, 0.06)",
+    "focus": "0 0 0 3px rgba(22, 119, 255, 0.18)"
+  },
+  "mobileFont": {
+    "display": {
+      "regular": "LXGWWenKaiGB-Regular",
+      "medium": "LXGWWenKaiGB-Medium"
+    }
+  },
+  "font": {
+    "sans": {
+      "regular": "IBMPlexSans_400Regular",
+      "medium": "IBMPlexSans_500Medium",
+      "semibold": "IBMPlexSans_600SemiBold"
+    },
+    "mono": {
+      "regular": "IBMPlexMono_400Regular"
+    }
+  },
+  "radius": {
+    "control": 5,
+    "card": 7,
+    "sheet": 8
+  },
+  "space": {
+    "unit": 4,
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  }
+}

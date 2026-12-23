@@ -1,0 +1,26 @@
+# 三个镜像（apps/api、apps/web、apps/mobile 的 Dockerfile）都以仓库根为构建上下文，见 deploy/deploy.md。
+# 只放构建需要的源码进上下文：依赖、构建产物、各端 .env 和本地状态一律排除，镜像里不会带任何配置值。
+**/node_modules
+**/dist
+**/dist-web
+**/.env*
+**/.expo
+**/.e2e
+**/*.tar
+**/*.tar.partial
+.git
+.claude
+.idea
+.run
+.taste-skill
+.visual
+.worktrees
+deploy
+docs
+logs
+org
+samples
+scripts
+smoke
+test-results
+tests

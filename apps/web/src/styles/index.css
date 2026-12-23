@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './theme.css';
+@import './web-components.css';
+@import './web-overlays.css';
+@import './console.css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply min-h-dvh bg-background text-foreground;
+    font-family: var(--fw-font-web-sans);
+  }
+}

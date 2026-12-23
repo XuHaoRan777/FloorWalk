@@ -1,0 +1,181 @@
+@import '../../../../packages/tokens/tokens.css';
+@import './web-tokens.css';
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../../../mobile/node_modules/@expo-google-fonts/ibm-plex-mono/400Regular/IBMPlexMono_400Regular.ttf')
+    format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../mobile/node_modules/@expo-google-fonts/ibm-plex-sans/400Regular/IBMPlexSans_400Regular.ttf')
+    format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../mobile/node_modules/@expo-google-fonts/ibm-plex-sans/500Medium/IBMPlexSans_500Medium.ttf')
+    format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../../../mobile/node_modules/@expo-google-fonts/ibm-plex-sans/600SemiBold/IBMPlexSans_600SemiBold.ttf')
+    format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* 标题与大数字：LXGW WenKai GB 两档（OFL，许可见 assets/fonts/OFL.txt） */
+@font-face {
+  font-family: 'LXGW WenKai GB';
+  src: url('../assets/fonts/LXGWWenKaiGB-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'LXGW WenKai GB';
+  src: url('../assets/fonts/LXGWWenKaiGB-Medium.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-sans: var(--fw-font-web-sans);
+  --font-display: var(--fw-font-web-sans);
+  --color-destructive-foreground: var(--fw-destructive-foreground);
+  --color-success: var(--fw-success);
+  --color-success-foreground: var(--fw-success-foreground);
+  --color-warning-foreground: var(--fw-warning-foreground);
+  --color-overlay: var(--fw-overlay);
+  --radius-sm: var(--fw-radius-control);
+  --radius-md: var(--fw-radius-control);
+  --radius-lg: var(--fw-radius-card);
+  --radius-xl: var(--fw-radius-sheet);
+  --color-sidebar: var(--fw-background);
+  --color-sidebar-foreground: var(--fw-foreground);
+  --color-sidebar-primary: var(--fw-primary);
+  --color-sidebar-primary-foreground: var(--fw-primary-foreground);
+  --color-sidebar-accent: var(--fw-accent);
+  --color-sidebar-accent-foreground: var(--fw-accent-foreground);
+  --color-sidebar-border: var(--fw-border);
+  --color-sidebar-ring: var(--fw-ring);
+}
+
+/* 新方向作用域（AC-03）：只有挂了这个类的子树切到锁定色板、桌面密度与文楷/ Plex。
+   其余页面沿用旧 --fw-* 取值，字体与密度不动。 */
+.fw-web-next {
+  /* 颜色：旧语义名重映射到新层，页面级 CSS 与 Tailwind 语义类同时生效 */
+  --fw-background: var(--fw-web-canvas);
+  --fw-ground: var(--fw-web-canvas);
+  --fw-card: var(--fw-web-surface);
+  --fw-card-foreground: var(--fw-web-ink);
+  --fw-popover: var(--fw-web-surface);
+  --fw-popover-foreground: var(--fw-web-ink);
+  --fw-surface: var(--fw-web-surface);
+  --fw-foreground: var(--fw-web-ink);
+  --fw-muted: var(--fw-web-hover);
+  --fw-muted-foreground: var(--fw-web-muted);
+  --fw-secondary: var(--fw-web-hover);
+  --fw-secondary-foreground: var(--fw-web-ink);
+  --fw-raised: var(--fw-web-primary-soft);
+  --fw-active: var(--fw-web-selected);
+  --fw-border: var(--fw-web-line);
+  --fw-rule: var(--fw-web-line);
+  --fw-input: var(--fw-web-line-strong);
+  --fw-primary: var(--fw-web-primary);
+  --fw-ring: var(--fw-web-focus);
+  --fw-overlay: var(--fw-web-overlay);
+  --fw-success: var(--fw-web-success);
+  --fw-success-foreground: var(--fw-web-success-text);
+  --fw-warning: var(--fw-web-warning);
+  --fw-warning-foreground: var(--fw-web-warning-text);
+  --fw-destructive: var(--fw-web-danger);
+  --fw-positive-background: var(--fw-web-success-tint);
+  --fw-positive-foreground: var(--fw-web-success-text);
+  --fw-negative-background: var(--fw-web-danger-tint);
+  --fw-negative-foreground: var(--fw-web-danger-text);
+  --fw-warning-background: var(--fw-web-warning-tint);
+  --fw-neutral-background: var(--fw-web-hover);
+  --fw-neutral-foreground: var(--fw-web-muted);
+
+  /* 桌面密度：字号、间距、圆角、控件高度、行密度 */
+  --fw-text-xs: var(--fw-web-text-xs);
+  --fw-text-sm: var(--fw-web-text-sm);
+  --fw-text-base: var(--fw-web-text-base);
+  --fw-text-lg: var(--fw-web-text-lg);
+  --fw-text-xl: var(--fw-web-text-xl);
+  --fw-text-2xl: var(--fw-web-text-2xl);
+  --fw-text-3xl: var(--fw-web-text-display);
+  --fw-space-xs: var(--fw-web-space-1);
+  --fw-space-sm: var(--fw-web-space-2);
+  --fw-space-md: var(--fw-web-space-4);
+  --fw-space-lg: var(--fw-web-space-6);
+  --fw-space-xl: var(--fw-web-space-8);
+  --fw-space-xxl: var(--fw-web-space-10);
+  --fw-radius-control: var(--fw-web-radius-control);
+  --fw-radius-card: var(--fw-web-radius-card);
+  --fw-radius-sheet: var(--fw-web-radius-sheet);
+  --fw-density-control-height: var(--fw-web-control-height);
+  --fw-density-control-height-sm: var(--fw-web-control-height-sm);
+  --fw-density-control-height-lg: var(--fw-web-control-height-lg);
+  --fw-density-row-padding-block: var(--fw-web-row-padding-block);
+  --fw-density-row-min-height: var(--fw-web-row-min-height);
+  --fw-density-icon: var(--fw-web-icon);
+
+  /* 字体：正文 IBM Plex Sans，标题与大数字文楷 */
+  --fw-font-web-sans: var(--fw-web-font-body);
+  --fw-font-display: var(--fw-web-font-heading);
+
+  background: var(--fw-web-canvas);
+  color: var(--fw-web-ink);
+  font-family: var(--fw-web-font-body);
+  font-size: var(--fw-web-text-base);
+  line-height: var(--fw-web-leading-body);
+}
+
+.fw-web-next :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--fw-web-font-heading);
+  font-weight: 500;
+  line-height: var(--fw-web-leading-heading);
+}
+
+.fw-web-next .fw-page-heading h1 {
+  font-size: var(--fw-web-text-2xl);
+  font-weight: 500;
+}
+
+.fw-web-next .fw-section-title {
+  font-family: var(--fw-web-font-heading);
+  font-size: var(--fw-web-text-lg);
+  font-weight: 500;
+}
+
+/* 大数字用文楷 Regular，与标题的 Medium 分档 */
+.fw-web-next .fw-web-number {
+  font-family: var(--fw-web-font-heading);
+  font-weight: 400;
+  line-height: var(--fw-web-leading-tight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 分数环大数字：作用域内用文楷 Regular，与标题的 Medium 分档 */
+.fw-web-next .fw-review-ring__content strong {
+  font-family: var(--fw-web-font-heading);
+  font-size: var(--fw-web-text-display);
+  font-weight: 400;
+}
